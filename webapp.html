@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>My Web App | Boden Hardinger</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            /* Headshot in the upper-left, name to its right */
+            header.masthead .site-heading {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+                text-align: left;
+                padding: 0;
+            }
+            .masthead .headshot {
+                flex-shrink: 0;
+                width: 200px;
+                height: auto; /* keeps natural proportions, no cropping */
+                border-radius: 1rem;
+            }
+            header.masthead .site-heading .subheading {
+                margin-top: 0.5rem;
+            }
+            @media (max-width: 575.98px) {
+                .masthead .headshot { width: 120px; }
+                header.masthead .site-heading { gap: 1rem; }
+                header.masthead .site-heading h1 { font-size: 2rem; }
+            }
+            /* Navy-to-teal header that matches the site's teal link color */
+            header.masthead {
+                background: linear-gradient(135deg, #1d3557 0%, #0085a1 100%);
+                padding-top: calc(3rem + 57px);
+                padding-bottom: 2rem;
+            }
+            @media (min-width: 992px) {
+                header.masthead { padding-top: calc(3rem + 83px); }
+            }
+            header.masthead:before {
+                display: none; /* remove the theme's dark overlay */
+            }
+            header.masthead .site-heading h1 {
+                color: #fff;
+            }
+            header.masthead .site-heading .subheading {
+                color: rgba(255, 255, 255, 0.85);
+            }
+            /* Nav links sit on top of the dark header, so keep them white */
+            @media (min-width: 992px) {
+                #mainNav:not(.is-fixed) .navbar-brand,
+                #mainNav:not(.is-fixed) .navbar-nav > li.nav-item > a.nav-link {
+                    color: #fff;
+                }
+                #mainNav:not(.is-fixed) .navbar-brand:hover,
+                #mainNav:not(.is-fixed) .navbar-nav > li.nav-item > a.nav-link:hover {
+                    color: #a8dadc;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">Boden Hardinger</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header-->
+        <header class="masthead">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-12">
+                        <div class="site-heading">
+                            <div>
+                                <h1>My Web App</h1>
+                                <span class="subheading">Can you outrun the green monster?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content-->
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-12">
+                    <h2>Monster Dash</h2>
+                    <p class="text-muted">A giant monster is chasing you! Run to the end of each stage to find the <strong>Golden Sword</strong>, then turn around and fight the boss. Beat all eight bosses: Forest, Desert, Castle, Hell, Heaven, Space, Rainbow and Chocolate. Every stage brings new enemies, new items and a boss with a brand-new attack.</p>
+                    <ul class="game-help text-muted">
+                        <li><kbd>Space</kbd> jump &nbsp;&middot;&nbsp; <kbd>X</kbd> swing sword &nbsp;&middot;&nbsp; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move during boss fights</li>
+                        <li>You get <strong>3 lives</strong> on every stage. While running, hitting obstacles or enemies knocks you back toward the monster, and if it catches you, you lose a life. In boss fights you have <strong>3 hearts</strong>, and losing them all costs a life.</li>
+                        <li>Slash enemies and crates for gold. Every <strong>10 gold</strong> earns back a hit (or a heart in boss fights).</li>
+                        <li>In a boss fight, each swing fires a golden slash at the boss. Swing at its bullet boogers to bat them back for extra damage.</li>
+                    </ul>
+
+                    <!-- Game -->
+                    <div class="game-wrap">
+                        <canvas id="game" aria-label="Monster Dash game: Space to jump, X to swing, arrow keys to move in boss fights"></canvas>
+                    </div>
+                    <div class="game-stats">
+                        <span>Score: <strong id="score">0</strong></span>
+                        <span>Stage: <strong id="stage">1</strong></span>
+                        <span>Lives: <strong id="lives">3</strong></span>
+                        <span><span id="hitsLabel">Hits left</span>: <strong id="hits">3</strong></span>
+                        <span>Gold: <strong id="gold">0</strong>/10</span>
+                        <span>Best: <strong id="best">0</strong></span>
+                    </div>
+                    <!-- Touch buttons for phones and tablets -->
+                    <div class="game-buttons">
+                        <button type="button" id="leftBtn" aria-label="Move left">&#9664;</button>
+                        <button type="button" id="jumpBtn">Jump</button>
+                        <button type="button" id="swingBtn">Swing</button>
+                        <button type="button" id="rightBtn" aria-label="Move right">&#9654;</button>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="d-flex justify-content-start mb-5"><a class="btn btn-primary text-uppercase" href="index.html">&larr; Back to Home</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= Game styling ================= -->
+        <style>
+            .game-help {
+                font-size: 1rem;
+                margin-bottom: 0;
+            }
+            .game-wrap {
+                width: 100%;
+                max-width: 960px;
+                margin: 1.5rem auto 0.75rem;
+                border-radius: 1rem;
+                overflow: hidden;
+                box-shadow: 0 8px 24px rgba(29, 53, 87, 0.18);
+                touch-action: manipulation;
+            }
+            #game {
+                display: block;
+                width: 100%;
+                aspect-ratio: 3 / 1;
+                background: #1b4332;
+            }
+            .game-stats {
+                max-width: 960px;
+                margin: 0 auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 0.5rem 1rem;
+                font-size: 1.1rem;
+                color: #1d3557;
+            }
+            .game-buttons {
+                max-width: 960px;
+                margin: 1rem auto 0;
+                display: flex;
+                gap: 0.75rem;
+            }
+            .game-buttons button {
+                flex: 1;
+                padding: 0.75rem;
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: #fff;
+                background: #1d3557;
+                border: none;
+                border-radius: 0.75rem;
+                touch-action: manipulation;
+                user-select: none;
+            }
+            .game-buttons button:active {
+                background: #0085a1;
+            }
+            /* Only show the touch buttons on touch screens */
+            @media (hover: hover) and (pointer: fine) {
+                .game-buttons { display: none; }
+            }
+            kbd {
+                background: #1d3557;
+                color: #fff;
+                border-radius: 4px;
+                padding: 2px 6px;
+                font-size: 0.9em;
+            }
+        </style>
+
+        <!-- ================= Game code ================= -->
+        <script>
+        (function () {
+            "use strict";
+            const canvas = document.getElementById("game");
+            const ctx = canvas.getContext("2d");
+            const hud = {
+                score: document.getElementById("score"),
+                stage: document.getElementById("stage"),
+                hits: document.getElementById("hits"),
+                hitsLabel: document.getElementById("hitsLabel"),
+                lives: document.getElementById("lives"),
+                gold: document.getElementById("gold"),
+                best: document.getElementById("best")
+            };
+
+            // ================= Tuning =================
+            // The game is drawn in a fixed 900 x 300 world, scaled to fit the screen.
+            const W = 900, H = 300, GROUND = 250;
+            const GRAVITY = 2200, JUMP_SPEED = 820;
+            const AIR_TIME = 2 * JUMP_SPEED / GRAVITY;   // seconds a jump lasts
+            const PX_PER_METER = 25;
+
+            // Runner: head start and knockback
+            const START_X = 500;          // where the runner starts (monster's mouth is around x = 150)
+            const KNOCKBACK = 100;        // how far one hit pushes the runner back
+            const START_HITS = 3;         // hits you can survive at the start
+            const MAX_HITS = 5;           // most hits you can bank
+            const MAX_X = START_X + KNOCKBACK * (MAX_HITS - START_HITS);
+            const INVINCIBLE_TIME = 1;    // seconds of flashing after a hit
+
+            // Lives and hearts
+            const LIVES_PER_STAGE = 3;    // lives you get at the start of every stage
+            const BOSS_HEARTS = 3;        // hearts in a boss fight; lose them all and you lose a life
+            const RESPAWN_TIME = 1.8;     // seconds before you come back after losing a life
+
+            // Sword
+            const SWING_TIME = 0.22, SWING_COOLDOWN = 0.12, SWORD_REACH = 70;
+            const SLASH_COOLDOWN = 0.45;  // boss fights: time between golden slashes
+
+            // Gold, enemies, items
+            const GOLD_FOR_BONUS = 10;
+            const POWER_TIME = 15;        // seconds most timed power-ups last
+
+            // Stages and bosses
+            function stageMeters() { return 600 + 150 * (stage - 1); }          // distance before the Golden Sword
+            function maxSpeed() { return Math.min(1250, 800 + 60 * stage); }
+            function bossHp() { return 20 + 10 * (stage - 1); }                // bosses get longer to beat
+            function bossAttackGap() { return Math.max(0.8, 2.0 - 0.14 * (stage - 1)); }
+            const BOSS_X = 20, BOSS_SCALE = 1.25, BOSS_MOVE_SPEED = 330, BOSS_MIN_PLAYER_X = 250;
+
+            // ================= Stage themes =================
+            // Each stage adds a new enemy, a new item and a new boss attack.
+            const THEMES = [
+                { key: "forest", name: "Forest", boss: "Mossback the Forest Beast",
+                  sky: ["#1b4332", "#95d5b2"], ground: "#3d2b1f", groundLine: "#6b4f2a",
+                  crate: ["#bc6c25", "#7f4f24"], rock: "#6c757d", spike: "#2d6a4f",
+                  monster: { body: "#38b000", spikes: "#007200", mouth: "#3a0000", laser: "#b9fbc0" },
+                  enemy: "slime", item: "boost", attack: "boogers" },
+                { key: "desert", name: "Desert", boss: "Dunejaw the Sand Wyrm",
+                  sky: ["#e76f51", "#ffe8a3"], ground: "#d4a373", groundLine: "#b07d48",
+                  crate: ["#a47148", "#6f4518"], rock: "#9c6644", spike: "#588157",
+                  monster: { body: "#e9c46a", spikes: "#588157", mouth: "#5a2e0e", laser: "#ffd166" },
+                  enemy: "scorpion", item: "armor", attack: "asteroids" },
+                { key: "castle", name: "Castle", boss: "King Gargol the Stone Tyrant",
+                  sky: ["#22223b", "#6d597a"], ground: "#4a4e69", groundLine: "#22223b",
+                  crate: ["#6f4e37", "#3e2723"], rock: "#8d99ae", spike: "#adb5bd",
+                  monster: { body: "#8d99ae", spikes: "#4a4e69", mouth: "#1b1b2f", laser: "#a0c4ff" },
+                  enemy: "bat", item: "longsword", attack: "laser" },
+                { key: "hell", name: "Hell", boss: "Infernax the Demon Lord",
+                  sky: ["#1a0000", "#9d0208"], ground: "#1b0a0a", groundLine: "#ff7b00",
+                  crate: ["#6a040f", "#370617"], rock: "#3d0c02", spike: "#dc2f02",
+                  monster: { body: "#d00000", spikes: "#370617", mouth: "#ffba08", laser: "#ff7b00" },
+                  enemy: "imp", item: "heart", attack: "tentacles" },
+                { key: "heaven", name: "Heaven", boss: "Seraphon the Fallen Angel",
+                  sky: ["#a2d2ff", "#fff8e7"], ground: "#ffffff", groundLine: "#dbe4ff",
+                  crate: ["#f1c40f", "#c9a227"], rock: "#ced4da", spike: "#ffd166",
+                  monster: { body: "#f8f9fa", spikes: "#ffd166", mouth: "#6c5ce7", laser: "#fff3b0" },
+                  enemy: "cherub", item: "boots", attack: "lightning" },
+                { key: "space", name: "Space", boss: "Xorgon the Cosmic Horror",
+                  sky: ["#03001c", "#3c096c"], ground: "#5c5f66", groundLine: "#3a3d42",
+                  crate: ["#495057", "#212529"], rock: "#7d8597", spike: "#9d4edd",
+                  monster: { body: "#7b2cbf", spikes: "#3c096c", mouth: "#10002b", laser: "#72efdd" },
+                  enemy: "ufo", item: "magnet", attack: "comets" },
+                { key: "rainbow", name: "Rainbow", boss: "Prismatrix the Rainbow Beast",
+                  sky: ["#ffc8dd", "#bde0fe"], ground: "#ffffff", groundLine: "#ffffff",
+                  crate: ["#cdb4db", "#9d4edd"], rock: "#a0c4ff", spike: "#ff99c8",
+                  monster: { body: "rainbow", spikes: "rainbow", mouth: "#3a0000", laser: "#ffffff" },
+                  enemy: "unicorn", item: "slow", attack: "waves" },
+                { key: "chocolate", name: "Chocolate", boss: "Cocoa Colossus",
+                  sky: ["#ff8fab", "#ffe5ec"], ground: "#6f4518", groundLine: "#ffb3c6",
+                  crate: ["#d4a373", "#7f5539"], rock: "#5e3023", spike: "#e63946",
+                  monster: { body: "#7f4f24", spikes: "#5e3023", mouth: "#2b1100", laser: "#ffb3c6" },
+                  enemy: "gumdrop", item: "star", attack: "chocorain" }
+            ];
+
+            const ENEMIES = {
+                slime:    { name: "Slimes",            w: 32, h: 30, walk: [40, 120] },
+                scorpion: { name: "Scorpions",         w: 38, h: 20, walk: [170, 230] },
+                bat:      { name: "Bats",              w: 30, h: 18, walk: [50, 90],  fly: 95, amp: 16, freq: 6 },
+                imp:      { name: "Fire Imps",         w: 26, h: 32, walk: [40, 80],  hop: 70, freq: 5 },
+                cherub:   { name: "Cloud Puffs",       w: 32, h: 26, walk: [20, 50],  fly: 75, amp: 45, freq: 2.2 },
+                ufo:      { name: "Mini UFOs",         w: 40, h: 18, walk: [80, 130], fly: 100, amp: 45, freq: 5 },
+                unicorn:  { name: "Charging Unicorns", w: 46, h: 38, walk: [320, 380] },
+                gumdrop:  { name: "Bouncy Gumdrops",   w: 30, h: 30, walk: [10, 40],  hop: 120, freq: 3.2 }
+            };
+
+            const ITEMS = {
+                boost:     { name: "+100 m Boost",      icon: "\u{1F680}", color: "#ff6b6b" },
+                armor:     { name: "Armor",             icon: "\u{1F6E1}️", color: "#4dabf7" },
+                longsword: { name: "Long Sword",        icon: "\u{1F5E1}️", color: "#ced4da" },
+                heart:     { name: "Extra Heart",       icon: "❤️", color: "#ff8fab" },
+                boots:     { name: "Double-Jump Boots", icon: "\u{1F45F}", color: "#b197fc" },
+                magnet:    { name: "Gold Magnet",       icon: "\u{1F9F2}", color: "#ffa94d" },
+                slow:      { name: "Slow Time",         icon: "⏳", color: "#63e6be" },
+                star:      { name: "Super Star",        icon: "⭐", color: "#ffe066" }
+            };
+
+            const ATTACK_NAMES = {
+                boogers: "Bullet Boogers", asteroids: "Falling Asteroids", laser: "Laser Breath",
+                tentacles: "Tentacle Swipe", lightning: "Holy Lightning", comets: "Bouncing Comets",
+                waves: "Rainbow Shockwaves", chocorain: "Chocolate Rain"
+            };
+
+            // ================= Helpers =================
+            const rand = (a, b) => a + Math.random() * (b - a);
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            function hash(i) { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); }
+            function boxHit(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+            function circleBox(c) { return { x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 }; }
+            function playerBox(pad) { return { x: player.x + pad, y: player.y - player.h + pad, w: player.w - pad * 2, h: player.h - pad * 2 }; }
+
+            // Things unlocked so far: stage 3 has the first three themes' enemies/items/attacks.
+            function unlocked(key) { return THEMES.slice(0, Math.min(stage, THEMES.length)).map(t => t[key]); }
+            function pickNewest(key, newestChance) {
+                if (Math.random() < newestChance) return theme[key];
+                const list = unlocked(key);
+                return list[Math.floor(Math.random() * list.length)];
+            }
+            function stageLabel() {
+                const loop = Math.floor((stage - 1) / THEMES.length);
+                return theme.name + (loop > 0 ? " +" + loop : "");
+            }
+
+            // ================= Game state =================
+            // state: "ready" | "run" | "sword" (finding the Golden Sword) | "boss" | "victory" | "over"
+            let state = "ready";
+            let stage, theme, player, things, items, coins, hazards, slashes, swordStone, boss;
+            let sparks = [], popups = [];
+            let speed, score, nextGap, nextItem, worldScroll, monsterLunge, monsterScale, time = 0, stateTime;
+            let hitsLeft, gold, stageProgress, shield, power, banner, fadeIn = 0, shake = 0;
+            let lives = LIVES_PER_STAGE, hearts = BOSS_HEARTS, lostFrom = "run";
+            const keys = { left: false, right: false };
+            let best = Number(localStorage.getItem("monsterDashBest")) || 0;
+            hud.best.textContent = best;
+
+            function reset() {
+                stage = 1;
+                score = 0;
+                gold = 0;
+                hitsLeft = START_HITS;
+                shield = false;
+                player = null;
+                startStage();
+            }
+
+            function startStage() {
+                theme = THEMES[(stage - 1) % THEMES.length];
+                const x = player ? player.x : START_X;
+                player = { x: x, targetX: clamp(200 + KNOCKBACK * hitsLeft, 200, MAX_X), y: GROUND, w: 34, h: 56,
+                           vy: 0, onGround: true, airJumps: 0, facing: 1, invincible: 0,
+                           swing: 0, swingCooldown: 0, slashCooldown: 0, golden: false };
+                things = []; items = []; coins = []; hazards = []; slashes = [];
+                swordStone = null; boss = null;
+                lives = LIVES_PER_STAGE;      // fresh lives every stage
+                hearts = BOSS_HEARTS;
+                speed = 380 + 35 * (stage - 1);
+                nextGap = 500;
+                nextItem = rand(4, 7);
+                worldScroll = 0;
+                monsterLunge = 0;
+                monsterScale = 1;
+                stageProgress = 0;
+                power = { long: 0, boots: 0, magnet: 0, slow: 0, star: 0 };
+                stateTime = 0;
+            }
+
+            function updateHud() {
+                hud.score.textContent = Math.floor(score);
+                hud.stage.textContent = stage;
+                const bossy = inBossFight();
+                hud.hitsLabel.textContent = bossy ? "Hearts" : "Hits left";
+                hud.hits.textContent = bossy ? hearts : hitsLeft;
+                hud.lives.textContent = lives;
+                hud.gold.textContent = gold;
+            }
+
+            function inBossFight() {
+                return state === "boss" || state === "victory" || (state === "lost" && lostFrom === "boss");
+            }
+
+            function showBanner(text, sub, color) {
+                banner = { text: text, sub: sub || "", color: color || "#fff", life: 2.8 };
+            }
+
+            // ================= Controls =================
+            function startGame() {
+                reset();
+                state = "run";
+                showBanner("Stage 1: Forest", "Run! The Golden Sword waits at the end of the stage.");
+            }
+
+            function jump() {
+                if (state === "ready" || (state === "over" && stateTime > 0.6)) { startGame(); return; }
+                if (state !== "run" && state !== "boss") return;
+                const p = player;
+                if (p.onGround) {
+                    p.vy = -JUMP_SPEED;
+                    p.onGround = false;
+                } else if (power.boots > 0 && p.airJumps < 1) {
+                    p.vy = -JUMP_SPEED * 0.85;   // double jump
+                    p.airJumps++;
+                    burst(p.x + p.w / 2, p.y, "#b197fc", 8);
+                }
+            }
+
+            function swingSword() {
+                if (state === "ready" || (state === "over" && stateTime > 0.6)) { startGame(); return; }
+                if (state !== "run" && state !== "boss") return;
+                const p = player;
+                if (p.swing > 0 || p.swingCooldown > 0) return;
+                p.swing = SWING_TIME;
+                // In boss fights, each swing launches a golden slash at the boss
+                if (state === "boss" && p.slashCooldown <= 0) {
+                    slashes.push({ x: p.x - 6, y: p.y - p.h / 2, vx: -760, big: power.long > 0 });
+                    p.slashCooldown = SLASH_COOLDOWN;
+                }
+            }
+
+            document.addEventListener("keydown", function (e) {
+                const playing = state === "run" || state === "boss";
+                if (e.code === "Space" || ((e.code === "ArrowUp" || e.code === "KeyW") && playing)) {
+                    e.preventDefault();       // stop the page from scrolling
+                    if (!e.repeat) jump();
+                } else if (e.code === "KeyX" || e.code === "KeyJ") {
+                    if (!e.repeat) swingSword();
+                } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+                    if (playing) e.preventDefault();
+                    keys.left = true;
+                } else if (e.code === "ArrowRight" || e.code === "KeyD") {
+                    if (playing) e.preventDefault();
+                    keys.right = true;
+                }
+            });
+            document.addEventListener("keyup", function (e) {
+                if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
+                if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = false;
+            });
+            window.addEventListener("blur", function () { keys.left = keys.right = false; });
+
+            canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
+            function tapButton(id, fn) {
+                document.getElementById(id).addEventListener("pointerdown", function (e) { e.preventDefault(); fn(); });
+            }
+            function holdButton(id, key) {
+                const b = document.getElementById(id);
+                b.addEventListener("pointerdown", function (e) { e.preventDefault(); keys[key] = true; });
+                ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+                    b.addEventListener(ev, function () { keys[key] = false; });
+                });
+            }
+            tapButton("jumpBtn", jump);
+            tapButton("swingBtn", swingSword);
+            holdButton("leftBtn", "left");
+            holdButton("rightBtn", "right");
+
+            // ================= Spawning =================
+            function spawnThing() {
+                if (Math.random() < 0.35 + Math.min(0.15, stage * 0.02)) {
+                    const kind = pickNewest("enemy", 0.5);
+                    const d = ENEMIES[kind];
+                    things.push({ enemy: true, kind: kind, x: W + 20, y: GROUND - d.h, w: d.w, h: d.h,
+                                  walk: rand(d.walk[0], d.walk[1]), phase: Math.random() * 6 });
+                } else {
+                    const kinds = [{ w: 26, h: 40, kind: "crate" }, { w: 40, h: 30, kind: "rock" }, { w: 24, h: 56, kind: "spike" }];
+                    const k = kinds[Math.floor(Math.random() * kinds.length)];
+                    things.push({ enemy: false, kind: k.kind, x: W + 20, y: GROUND - k.h, w: k.w, h: k.h, walk: 0 });
+                }
+                // Gaps are measured in "jump lengths", so every obstacle can be cleared,
+                // and they get tighter in later stages and near the end of a stage.
+                const jumpLength = speed * AIR_TIME;
+                const tight = Math.max(0, 0.9 - (stage - 1) * 0.08 - (stageProgress / (stageMeters() * PX_PER_METER)) * 0.2);
+                nextGap = jumpLength * (1.1 + Math.random() * (0.6 + tight));
+            }
+
+            function moveEnemy(t, dt) {
+                const d = ENEMIES[t.kind];
+                if (!d) return;
+                t.phase += dt * (d.freq || 14);
+                if (d.fly) t.y = GROUND - d.fly - t.h / 2 + Math.sin(t.phase) * d.amp;
+                else if (d.hop) t.y = GROUND - t.h - Math.abs(Math.sin(t.phase)) * d.hop;
+            }
+
+            function spawnItem() {
+                const kind = pickNewest("item", 0.4);
+                items.push({ kind: kind, x: W + 20, baseY: Math.random() < 0.5 ? GROUND - 40 : GROUND - 105, r: 16, phase: 0 });
+            }
+            function itemY(it) { return it.baseY + Math.sin(it.phase) * 6; }
+
+            function applyItem(kind) {
+                const p = player, px = p.x + p.w / 2, py = p.y - p.h - 14;
+                switch (kind) {
+                    case "boost":
+                        stageProgress = Math.min(stageProgress + 100 * PX_PER_METER, stageMeters() * PX_PER_METER);
+                        p.targetX = Math.min(MAX_X, p.targetX + KNOCKBACK);
+                        break;
+                    case "armor": shield = true; break;
+                    case "heart":
+                        if (hitsLeft < MAX_HITS) { hitsLeft++; p.targetX = Math.min(MAX_X, p.targetX + KNOCKBACK); }
+                        else score += 50;
+                        break;
+                    case "longsword": power.long = POWER_TIME; break;
+                    case "boots": power.boots = POWER_TIME; break;
+                    case "magnet": power.magnet = POWER_TIME; break;
+                    case "slow": power.slow = 6; break;
+                    case "star": power.star = 6; break;
+                }
+                popup(ITEMS[kind].name + "!", px, py, ITEMS[kind].color);
+                burst(px, p.y - p.h / 2, ITEMS[kind].color, 14);
+            }
+
+            // Sometimes one coin, sometimes a big burst
+            function dropGold(x, y) {
+                const r = Math.random();
+                const count = r < 0.5 ? 1 : r < 0.8 ? 2 + Math.floor(Math.random() * 2) : 4 + Math.floor(Math.random() * 4);
+                for (let i = 0; i < count; i++) {
+                    coins.push({ x: x, y: y, vx: rand(-60, 200), vy: rand(-600, -300), r: 7, spin: Math.random() * 6 });
+                }
+            }
+            function burst(x, y, color, n) {
+                for (let i = 0; i < (n || 12); i++) {
+                    const a = Math.random() * Math.PI * 2, v = rand(80, 300);
+                    sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.45, color: color });
+                }
+            }
+            function popup(text, x, y, color) { popups.push({ text: text, x: x, y: y, life: 1, color: color }); }
+
+            function killThing(t) {
+                t.dead = true;
+                const colors = { slime: "#70e000", scorpion: "#9c6644", bat: "#7b2cbf", imp: "#ff7b00", cherub: "#ffffff",
+                                 ufo: "#72efdd", unicorn: "#ff99c8", gumdrop: "#ff4d6d", crate: theme.crate[0] };
+                burst(t.x + t.w / 2, t.y + t.h / 2, colors[t.kind] || "#fff");
+                dropGold(t.x + t.w / 2, t.y);
+                score += t.enemy ? 25 : 10;
+            }
+
+            // ================= Sword & hits =================
+            function swordBox() {
+                const p = player, long = power.long > 0;
+                const reach = SWORD_REACH * (long ? 1.8 : 1), up = long ? 30 : 10;
+                const y = p.y - p.h - up, h = p.h + up;
+                return p.facing === 1 ? { x: p.x + p.w - 4, y: y, w: reach, h: h } : { x: p.x + 4 - reach, y: y, w: reach, h: h };
+            }
+
+            function takeHit() {
+                const p = player;
+                if (shield) {
+                    shield = false;
+                    p.invincible = INVINCIBLE_TIME;
+                    popup("Armor broke!", p.x + 17, p.y - p.h - 14, "#4dabf7");
+                    burst(p.x + 17, p.y - 28, "#4dabf7", 16);
+                    return;
+                }
+                if (state === "boss") {
+                    hearts--;
+                    shake = 0.25;
+                    if (hearts <= 0) { loseLife(); return; }
+                    p.invincible = INVINCIBLE_TIME;
+                    popup("-1 Heart", p.x + 17, p.y - p.h - 14, "#ffb3b3");
+                    return;
+                }
+                if (hitsLeft <= 0) { loseLife(); return; }   // the monster caught you
+                hitsLeft--;
+                p.targetX = Math.max(200, p.targetX - KNOCKBACK);   // fall back toward the monster
+                p.invincible = INVINCIBLE_TIME;
+                shake = 0.25;
+                popup("Ouch!", p.x + 17, p.y - p.h - 14, "#ffb3b3");
+            }
+
+            // Lose a life: respawn after a moment, or game over if none are left
+            function loseLife() {
+                lives--;
+                shake = 0.5;
+                if (lives <= 0) { gameOver(); return; }
+                lostFrom = state;
+                state = "lost";
+                stateTime = 0;
+                showBanner("You lost a life!", lives + (lives === 1 ? " life" : " lives") + " left", "#ff6b6b");
+            }
+
+            function updateLost(dt) {
+                stateTime += dt;
+                updatePlayerBody(dt);
+                if (lostFrom === "run") lungeAtPlayer(dt);
+                if (stateTime < RESPAWN_TIME) return;
+                const p = player;
+                p.invincible = 2;            // a little safety after respawning
+                if (lostFrom === "run") {
+                    // Back to a full head start; clear anything right in front of you
+                    hitsLeft = Math.max(hitsLeft, START_HITS);
+                    p.targetX = clamp(200 + KNOCKBACK * hitsLeft, 200, MAX_X);
+                    monsterLunge = 0;
+                    for (const t of things) burst(t.x + t.w / 2, t.y + t.h / 2, "#ffffff", 6);
+                    things = [];
+                    nextGap = 400;
+                    state = "run";
+                } else {
+                    // Boss fight: full hearts again; the boss keeps the damage you already did
+                    hearts = BOSS_HEARTS;
+                    hazards = [];
+                    slashes = [];
+                    boss.timer = 1.5;
+                    state = "boss";
+                }
+                stateTime = 0;
+            }
+
+            function gameOver() {
+                state = "over";
+                stateTime = 0;
+                const s = Math.floor(score);
+                if (s > best) {
+                    best = s;
+                    localStorage.setItem("monsterDashBest", best);
+                    hud.best.textContent = best;
+                }
+            }
+
+            // 10 gold = one hit back (and a step further from the monster while running)
+            function cashInGold() {
+                gold -= GOLD_FOR_BONUS;
+                const p = player;
+                if (inBossFight() && hearts < BOSS_HEARTS) {
+                    hearts++;
+                    popup("+1 Heart!", p.x + 17, p.y - p.h - 30, "#ff8fab");
+                } else if (hitsLeft < MAX_HITS) {
+                    hitsLeft++;
+                    if (state === "run") p.targetX = Math.min(MAX_X, p.targetX + KNOCKBACK);
+                    popup("+1 Hit!", p.x + 17, p.y - p.h - 30, "#ffd166");
+                } else {
+                    score += 100;
+                    popup("+100", p.x + 17, p.y - p.h - 30, "#ffd166");
+                }
+            }
+
+            // ================= Update: shared pieces =================
+            function updatePlayerBody(dt) {
+                const p = player;
+                p.vy += GRAVITY * dt;
+                p.y += p.vy * dt;
+                if (p.y >= GROUND) { p.y = GROUND; p.vy = 0; p.onGround = true; p.airJumps = 0; }
+                if (p.invincible > 0) p.invincible -= dt;
+                if (p.swing > 0) { p.swing -= dt; if (p.swing <= 0) p.swingCooldown = SWING_COOLDOWN; }
+                else if (p.swingCooldown > 0) p.swingCooldown -= dt;
+                if (p.slashCooldown > 0) p.slashCooldown -= dt;
+            }
+
+            function tickPowers(dt) {
+                for (const k in power) if (power[k] > 0) power[k] -= dt;
+            }
+
+            function updateCoins(dt, scrollV, pullAll) {
+                const p = player;
+                const pull = pullAll ? 2000 : power.magnet > 0 ? 320 : 130;
+                const px = p.x + p.w / 2, py = p.y - p.h / 2;
+                for (const c of coins) {
+                    c.vy += GRAVITY * 0.6 * dt;
+                    c.x += (c.vx - scrollV) * dt;
+                    c.y += c.vy * dt;
+                    c.vx *= 0.98;
+                    c.spin += dt * 10;
+                    if (c.y > GROUND - c.r) { c.y = GROUND - c.r; c.vy *= -0.45; c.vx = 0; }
+                    const dx = px - c.x, dy = py - c.y, dist = Math.hypot(dx, dy) || 1;
+                    if (dist < pull) {
+                        const pullSpeed = pullAll ? 900 : 700;
+                        c.x += dx / dist * pullSpeed * dt;
+                        c.y += dy / dist * pullSpeed * dt;
+                    }
+                    if (dist < 26) {
+                        c.collected = true;
+                        gold++;
+                        if (gold >= GOLD_FOR_BONUS) cashInGold();
+                    }
+                }
+                coins = coins.filter(c => !c.collected && c.x > -20 && c.x < W + 300);
+            }
+
+            function updateEffects(dt) {
+                for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 900 * dt; s.life -= dt; }
+                sparks = sparks.filter(s => s.life > 0);
+                for (const p of popups) { p.y -= 40 * dt; p.life -= dt; }
+                popups = popups.filter(p => p.life > 0);
+                if (banner) { banner.life -= dt; if (banner.life <= 0) banner = null; }
+                if (fadeIn > 0) fadeIn -= dt;
+                if (shake > 0) shake -= dt;
+            }
+
+            // ================= Update: running =================
+            function updateRun(dt) {
+                const slowF = power.slow > 0 ? 0.6 : 1;
+                speed = Math.min(maxSpeed(), speed + (8 + 2 * stage) * dt);
+                const v = speed * slowF;
+                worldScroll += v * dt;
+                score += v * dt / 10;
+
+                // Progress toward the Golden Sword
+                const goal = stageMeters() * PX_PER_METER;
+                if (!swordStone) {
+                    stageProgress += v * dt;
+                    if (stageProgress >= goal) { stageProgress = goal; swordStone = { x: W + 80 }; }
+                }
+
+                const p = player;
+                p.x += (p.targetX - p.x) * Math.min(1, dt * 8);
+                updatePlayerBody(dt);
+                tickPowers(dt);
+
+                if (!swordStone) {
+                    nextGap -= v * dt;
+                    if (nextGap <= 0) spawnThing();
+                    nextItem -= dt;
+                    if (nextItem <= 0) { spawnItem(); nextItem = rand(7, 13); }
+                }
+
+                for (const t of things) { t.x -= (v + t.walk * slowF) * dt; moveEnemy(t, dt * slowF); }
+                for (const it of items) { it.x -= v * dt; it.phase += dt * 4; }
+
+                // Sword slices enemies and crates (rocks and spikes are too tough)
+                if (p.swing > 0) {
+                    const sb = swordBox();
+                    for (const t of things) if (!t.dead && (t.enemy || t.kind === "crate") && boxHit(sb, t)) killThing(t);
+                }
+
+                // Running into things
+                const pb = playerBox(6);
+                for (const t of things) {
+                    if (t.dead || !boxHit(pb, t)) continue;
+                    if (power.star > 0) {                     // Super Star smashes everything
+                        if (t.enemy || t.kind === "crate") killThing(t);
+                        else { t.dead = true; burst(t.x + t.w / 2, t.y + t.h / 2, "#ffe066"); score += 10; }
+                        continue;
+                    }
+                    if (p.invincible <= 0) { takeHit(); break; }
+                }
+                things = things.filter(t => !t.dead && t.x + t.w > -60);
+
+                for (const it of items) {
+                    if (!it.taken && boxHit(pb, circleBox({ x: it.x, y: itemY(it), r: it.r }))) { it.taken = true; applyItem(it.kind); }
+                }
+                items = items.filter(it => !it.taken && it.x > -40);
+
+                updateCoins(dt, v, false);
+
+                // Reached the Golden Sword?
+                if (swordStone && state === "run") {
+                    swordStone.x -= v * dt;
+                    if (swordStone.x <= p.x + p.w) startSwordScene();
+                }
+            }
+
+            // ================= Cutscene: finding the Golden Sword =================
+            function startSwordScene() {
+                state = "sword";
+                stateTime = 0;
+                swordStone = null;
+                player.golden = true;
+                player.targetX = player.x;
+                for (const t of things) burst(t.x + t.w / 2, t.y + t.h / 2, "#ffffff", 8);
+                things = [];
+                items = [];
+                burst(player.x + 30, player.y - 50, "#ffd166", 24);
+                showBanner("You found the Golden Sword!", "Now turn around and fight!", "#ffd166");
+            }
+
+            function updateSword(dt) {
+                stateTime += dt;
+                updatePlayerBody(dt);
+                updateCoins(dt, 0, true);
+                if (stateTime > 1.1 && player.facing === 1) {
+                    player.facing = -1;
+                    shake = 0.5;
+                    const isNew = stage <= THEMES.length;
+                    showBanner(theme.boss, isNew ? "New attack: " + ATTACK_NAMES[theme.attack] : "It's back, and angrier!", "#ff6b6b");
+                }
+                if (stateTime > 1.1) monsterScale += (BOSS_SCALE - monsterScale) * Math.min(1, dt * 4);
+                if (stateTime > 3.2) startBoss();
+            }
+
+            // ================= Boss fight =================
+            function startBoss() {
+                state = "boss";
+                stateTime = 0;
+                monsterScale = BOSS_SCALE;
+                boss = { hp: bossHp(), maxHp: bossHp(), timer: 1.4, flash: 0, exploded: false };
+                hearts = BOSS_HEARTS;
+                hazards = [];
+                slashes = [];
+                player.facing = -1;
+            }
+
+            function bossFront() { return BOSS_X + 125 * monsterScale + monsterLunge; }
+            function bossMouth() {
+                const bob = Math.sin(time * 8) * 6;
+                return { x: BOSS_X + monsterLunge + 95 * monsterScale, y: GROUND + (-33 + bob) * monsterScale };
+            }
+
+            function pickAttack() {
+                // The newest attack shows up more often, so each boss feels different
+                return pickNewest("attack", 0.4);
+            }
+
+            function launchAttack(type) {
+                const sp = 1 + 0.07 * (stage - 1);
+                const m = bossMouth();
+                switch (type) {
+                    case "boogers": {
+                        const n = 1 + Math.floor(Math.random() * Math.min(3, 1 + stage / 2));
+                        for (let i = 0; i < n; i++) {
+                            hazards.push({ type: "booger", delay: i * 0.3, x: m.x, y: Math.random() < 0.55 ? GROUND - 16 : GROUND - 82,
+                                           vx: (330 + 25 * stage) * rand(0.9, 1.1), r: 10 });
+                        }
+                        break;
+                    }
+                    case "asteroids": {
+                        const n = 2 + Math.min(4, Math.floor(stage / 2));
+                        for (let i = 0; i < n; i++) {
+                            const x = i === 0 ? player.x + player.w / 2 : rand(BOSS_MIN_PLAYER_X, W - 30);
+                            hazards.push({ type: "rock", delay: i * 0.35, x: x, y: -30, vy: 0, warn: 0.85, r: 16 });
+                        }
+                        break;
+                    }
+                    case "laser":
+                        hazards.push({ type: "laser", delay: 0, charge: Math.max(0.55, 0.85 - 0.03 * stage), fire: 0.55,
+                                       y: Math.random() < 0.5 ? GROUND - 20 : GROUND - 80, thick: 20 });
+                        break;
+                    case "tentacles":
+                        hazards.push({ type: "tentacle", delay: 0, warn: 0.7, t: 0, reach: W - 230, h: 28 });
+                        break;
+                    case "lightning": {
+                        const n = 2 + (stage > 6 ? 1 : 0);
+                        for (let i = 0; i < n; i++) {
+                            const x = i === 0 ? player.x + player.w / 2 : rand(BOSS_MIN_PLAYER_X + 20, W - 20);
+                            hazards.push({ type: "bolt", delay: i * 0.3, x: x, warn: 0.75, strike: 0.25, w: 40 });
+                        }
+                        break;
+                    }
+                    case "comets": {
+                        const n = 1 + (stage >= 7 ? 1 : 0);
+                        for (let i = 0; i < n; i++) {
+                            hazards.push({ type: "comet", delay: i * 0.6, x: m.x, y: GROUND - 60, vx: (300 + 20 * stage), vy: -300, r: 12 });
+                        }
+                        break;
+                    }
+                    case "waves":
+                        for (let i = 0; i < 2; i++) {
+                            hazards.push({ type: "wave", delay: i * 0.6, x: bossFront() - 20, vx: (480 + 15 * stage), w: 26, h: 34 });
+                        }
+                        break;
+                    case "chocorain": {
+                        const n = 8 + stage;
+                        for (let i = 0; i < n; i++) {
+                            hazards.push({ type: "drop", delay: rand(0, 1.4), x: rand(BOSS_MIN_PLAYER_X, W - 10), y: -10, vy: 300, warn: 0.45, r: 7 });
+                        }
+                        break;
+                    }
+                }
+                // Faster projectiles in later stages
+                for (const hz of hazards) if (!hz.scaled) { hz.scaled = true; if (hz.vx) hz.vx *= sp; }
+            }
+
+            function tentacleLength(hz) {
+                const ext = 0.3, hold = 0.2, ret = 0.3;
+                const t = hz.t;
+                if (t < ext) return hz.reach * (t / ext);
+                if (t < ext + hold) return hz.reach;
+                if (t < ext + hold + ret) return hz.reach * (1 - (t - ext - hold) / ret);
+                return -1;   // finished
+            }
+
+            function updateHazard(hz, dt) {
+                if (hz.delay > 0) { hz.delay -= dt; return; }
+                switch (hz.type) {
+                    case "booger":
+                        hz.x += hz.vx * dt;
+                        if (hz.reflected && hz.x <= bossFront()) { hz.dead = true; damageBoss(3, hz.x, hz.y); }
+                        if (hz.x > W + 30 || hz.x < -30) hz.dead = true;
+                        break;
+                    case "rock":
+                    case "drop":
+                        if (hz.warn > 0) { hz.warn -= dt; break; }
+                        hz.vy += 2400 * dt;
+                        hz.y += hz.vy * dt;
+                        if (hz.y >= GROUND - hz.r) {
+                            hz.dead = true;
+                            burst(hz.x, GROUND - 4, hz.type === "rock" ? theme.rock : "#6f4518", hz.type === "rock" ? 14 : 6);
+                            if (hz.type === "rock") shake = 0.12;
+                        }
+                        break;
+                    case "laser":
+                        if (hz.charge > 0) hz.charge -= dt;
+                        else { hz.fire -= dt; if (hz.fire <= 0) hz.dead = true; }
+                        break;
+                    case "tentacle":
+                        if (hz.warn > 0) { hz.warn -= dt; break; }
+                        hz.t += dt;
+                        if (tentacleLength(hz) < 0) hz.dead = true;
+                        break;
+                    case "bolt":
+                        if (hz.warn > 0) { hz.warn -= dt; if (hz.warn <= 0) shake = 0.15; break; }
+                        hz.strike -= dt;
+                        if (hz.strike <= 0) hz.dead = true;
+                        break;
+                    case "comet":
+                        hz.vy += GRAVITY * 0.8 * dt;
+                        hz.x += hz.vx * dt;
+                        hz.y += hz.vy * dt;
+                        if (hz.y >= GROUND - hz.r) { hz.y = GROUND - hz.r; hz.vy = -620; }
+                        if (hz.x > W + 30) hz.dead = true;
+                        break;
+                    case "wave":
+                        hz.x += hz.vx * dt;
+                        if (hz.x > W + 30) hz.dead = true;
+                        break;
+                }
+            }
+
+            function hazardHits(hz, pb) {
+                if (hz.delay > 0 || hz.dead) return false;
+                switch (hz.type) {
+                    case "booger": return !hz.reflected && boxHit(pb, circleBox(hz));
+                    case "rock":
+                    case "drop": return hz.warn <= 0 && boxHit(pb, circleBox(hz));
+                    case "laser": return hz.charge <= 0 && boxHit(pb, { x: bossFront(), y: hz.y - hz.thick / 2, w: W, h: hz.thick });
+                    case "tentacle": {
+                        if (hz.warn > 0) return false;
+                        const len = tentacleLength(hz);
+                        return len > 0 && boxHit(pb, { x: W - len, y: GROUND - hz.h, w: len, h: hz.h });
+                    }
+                    case "bolt": return hz.warn <= 0 && boxHit(pb, { x: hz.x - hz.w / 2, y: 0, w: hz.w, h: GROUND });
+                    case "comet": return boxHit(pb, circleBox(hz));
+                    case "wave": return boxHit(pb, { x: hz.x, y: GROUND - hz.h, w: hz.w, h: hz.h });
+                }
+                return false;
+            }
+
+            function damageBoss(amount, x, y) {
+                boss.hp = Math.max(0, boss.hp - amount);
+                boss.flash = 0.12;
+                score += 10 * amount;
+                burst(x, y, "#ffd166", 10);
+                popup("-" + amount, x + 10, y - 10, "#ffd166");
+            }
+
+            function updateBoss(dt) {
+                stateTime += dt;
+                worldScroll -= 160 * dt;   // ground scrolls the other way: you're running left now
+                const p = player;
+                const move = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+                p.x = clamp(p.x + move * BOSS_MOVE_SPEED * dt, BOSS_MIN_PLAYER_X, W - p.w - 10);
+                p.targetX = p.x;
+                updatePlayerBody(dt);
+                tickPowers(dt);
+                if (boss.flash > 0) boss.flash -= dt;
+
+                // Boss attacks: later bosses attack faster and sometimes combine two attacks
+                boss.timer -= dt;
+                if (boss.timer <= 0) {
+                    launchAttack(pickAttack());
+                    if (Math.random() < Math.min(0.45, 0.07 * (stage - 1))) launchAttack(pickAttack());
+                    boss.timer = bossAttackGap() * rand(0.8, 1.2);
+                }
+                for (const hz of hazards) updateHazard(hz, dt);
+
+                // Golden slashes fly left into the boss
+                for (const s of slashes) {
+                    s.x += s.vx * dt;
+                    if (s.x <= bossFront()) { s.dead = true; damageBoss(s.big ? 2 : 1, s.x, s.y); }
+                }
+
+                // Swinging at a bullet booger bats it back at the boss
+                if (p.swing > 0) {
+                    const sb = swordBox();
+                    for (const hz of hazards) {
+                        if (hz.type === "booger" && !hz.reflected && hz.delay <= 0 && boxHit(sb, circleBox(hz))) {
+                            hz.reflected = true;
+                            hz.vx = -Math.abs(hz.vx) * 1.6;
+                            popup("Reflect!", hz.x, hz.y - 16, "#b9fbc0");
+                        }
+                    }
+                }
+
+                if (p.invincible <= 0 && power.star <= 0) {
+                    const pb = playerBox(6);
+                    for (const hz of hazards) if (hazardHits(hz, pb)) { takeHit(); break; }
+                }
+                hazards = hazards.filter(h => !h.dead);
+                slashes = slashes.filter(s => !s.dead && s.x > -50);
+                updateCoins(dt, 0, false);
+
+                if (boss.hp <= 0 && state === "boss") startVictory();
+            }
+
+            // ================= Cutscene: boss defeated =================
+            function startVictory() {
+                state = "victory";
+                stateTime = 0;
+                hazards = [];
+                slashes = [];
+                score += 500 * stage;
+            }
+
+            function updateVictory(dt) {
+                stateTime += dt;
+                updatePlayerBody(dt);
+                updateCoins(dt, 0, true);
+                const s = monsterScale;
+                if (stateTime < 1.4) {
+                    // Boss shakes and sparks
+                    if (Math.random() < dt * 25) burst(BOSS_X + rand(10, 120) * s, GROUND - rand(10, 90) * s, theme.monster.spikes === "rainbow" ? "#ff99c8" : theme.monster.body, 6);
+                } else if (!boss.exploded) {
+                    boss.exploded = true;
+                    shake = 0.5;
+                    for (let i = 0; i < 4; i++) burst(BOSS_X + 60 * s + rand(-30, 30), GROUND - 50 * s + rand(-30, 30), i % 2 ? "#ffd166" : "#ffffff", 20);
+                    for (let i = 0; i < 14; i++) {
+                        coins.push({ x: BOSS_X + 70 * s, y: GROUND - 60 * s, vx: rand(100, 450), vy: rand(-750, -350), r: 7, spin: Math.random() * 6 });
+                    }
+                    showBanner(theme.boss + " defeated!", "Stage " + stage + " clear!  +" + (500 * stage) + " points", "#ffd166");
+                }
+                if (stateTime >= 4.2) nextStage();
+            }
+
+            function nextStage() {
+                gold += coins.length;     // any coins still flying get collected
+                while (gold >= GOLD_FOR_BONUS) cashInGold();
+                stage++;
+                hitsLeft = Math.min(MAX_HITS, Math.max(hitsLeft + 1, START_HITS));   // fresh head start, +1 hit as a reward
+                startStage();
+                state = "run";
+                fadeIn = 0.9;
+                const t = theme, isNew = stage <= THEMES.length;
+                showBanner("Stage " + stage + ": " + stageLabel(),
+                           isNew ? "New: " + ENEMIES[t.enemy].name + " and " + ITEMS[t.item].name : "Everything is faster now!");
+            }
+
+            // The monster lunges forward until its mouth reaches the runner
+            function lungeAtPlayer(dt) {
+                const reach = Math.max(0, player.x - (BOSS_X + 125 * monsterScale) + 10);
+                monsterLunge = Math.min(monsterLunge + dt * 500, reach);
+            }
+
+            function updateOver(dt) {
+                stateTime += dt;
+                lungeAtPlayer(dt);
+            }
+
+            function update(dt) {
+                time += dt;
+                updateEffects(dt);
+                switch (state) {
+                    case "run": updateRun(dt); break;
+                    case "sword": updateSword(dt); break;
+                    case "boss": updateBoss(dt); break;
+                    case "victory": updateVictory(dt); break;
+                    case "lost": updateLost(dt); break;
+                    case "over": updateOver(dt); break;
+                }
+                updateHud();
+            }
+
+            // ================= Drawing: backgrounds =================
+            // repeat() draws a scrolling layer; factor < 1 scrolls slower for depth.
+            function repeat(spacing, factor, fn) {
+                const s = worldScroll * factor;
+                const first = Math.floor(s / spacing) - 1;
+                const last = first + Math.ceil(W / spacing) + 2;
+                for (let i = first; i <= last; i++) fn(i * spacing - s, i);
+            }
+            function tri(cx, base, halfW, h) {
+                ctx.beginPath();
+                ctx.moveTo(cx - halfW, base);
+                ctx.lineTo(cx, base - h);
+                ctx.lineTo(cx + halfW, base);
+                ctx.fill();
+            }
+            function cloud(x, y, s, color) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(x, y, 18 * s, 0, Math.PI * 2);
+                ctx.arc(x + 20 * s, y - 10 * s, 22 * s, 0, Math.PI * 2);
+                ctx.arc(x + 44 * s, y, 18 * s, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillRect(x, y - 2 * s, 44 * s, 18 * s);
+            }
+
+            function drawDecor() {
+                switch (theme.key) {
+                    case "forest":
+                        repeat(70, 0.2, (x, i) => { ctx.fillStyle = "rgba(8,28,21,0.45)"; tri(x, GROUND, 24 + hash(i) * 10, 70 + hash(i + 3) * 60); });
+                        repeat(170, 0.5, (x, i) => {
+                            ctx.fillStyle = "#5c3d2e"; ctx.fillRect(x - 5, GROUND - 30, 10, 30);
+                            ctx.fillStyle = "#1b4332"; tri(x, GROUND - 22, 34, 90 + hash(i + 9) * 50);
+                        });
+                        break;
+                    case "desert":
+                        ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.arc(720, 70, 34, 0, Math.PI * 2); ctx.fill();
+                        repeat(300, 0.15, (x) => { ctx.fillStyle = "rgba(233,196,106,0.8)"; ctx.beginPath(); ctx.ellipse(x + 150, GROUND, 200, 60, 0, Math.PI, 0); ctx.fill(); });
+                        repeat(230, 0.45, (x, i) => {
+                            if (hash(i) < 0.4) return;
+                            ctx.fillStyle = "#3a5a40";
+                            ctx.beginPath(); ctx.roundRect(x - 6, GROUND - 70, 12, 70, 6);
+                            ctx.roundRect(x - 22, GROUND - 50, 10, 24, 5); ctx.roundRect(x - 22, GROUND - 32, 22, 8, 4);
+                            ctx.roundRect(x + 12, GROUND - 58, 10, 24, 5); ctx.roundRect(x, GROUND - 40, 22, 8, 4); ctx.fill();
+                        });
+                        break;
+                    case "castle":
+                        ctx.fillStyle = "#f8f9fa"; ctx.beginPath(); ctx.arc(140, 60, 22, 0, Math.PI * 2); ctx.fill();
+                        repeat(280, 0.2, (x, i) => {
+                            const h = 120 + hash(i) * 50;
+                            ctx.fillStyle = "#1b1b2f";
+                            ctx.fillRect(x, GROUND - h, 60, h);
+                            for (let k = 0; k < 4; k++) ctx.fillRect(x + k * 16, GROUND - h - 10, 10, 10);
+                            ctx.fillRect(x + 60, GROUND - 80, 120, 80);
+                            ctx.fillStyle = "#ffd166"; ctx.fillRect(x + 24, GROUND - h + 30, 10, 16);
+                        });
+                        break;
+                    case "hell": {
+                        repeat(130, 0.15, (x, i) => { ctx.fillStyle = "#2b0000"; tri(x, GROUND, 70, 80 + hash(i) * 70); });
+                        const glow = ctx.createLinearGradient(0, GROUND - 80, 0, GROUND);
+                        glow.addColorStop(0, "rgba(255,123,0,0)"); glow.addColorStop(1, "rgba(255,123,0,0.45)");
+                        ctx.fillStyle = glow; ctx.fillRect(0, GROUND - 80, W, 80);
+                        for (let i = 0; i < 30; i++) {   // rising embers
+                            const x = (hash(i) * W * 1.5 - worldScroll * 0.3 % W + W * 2) % W;
+                            const y = GROUND - ((time * 40 + hash(i + 7) * 260) % 260);
+                            ctx.fillStyle = i % 2 ? "#ffba08" : "#ff7b00"; ctx.fillRect(x, y, 3, 3);
+                        }
+                        break;
+                    }
+                    case "heaven":
+                        ctx.fillStyle = "rgba(255,236,170,0.35)";
+                        for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(760, -20); ctx.lineTo(560 + k * 70, GROUND); ctx.lineTo(590 + k * 70, GROUND); ctx.fill(); }
+                        repeat(210, 0.2, (x, i) => cloud(x, 60 + hash(i) * 60, 0.9, "rgba(255,255,255,0.85)"));
+                        repeat(320, 0.45, (x, i) => {
+                            ctx.fillStyle = "#fff3b0"; ctx.fillRect(x, GROUND - 110, 14, 110); ctx.fillRect(x - 6, GROUND - 116, 26, 8);
+                        });
+                        break;
+                    case "space":
+                        for (let i = 0; i < 90; i++) {
+                            const x = ((hash(i) * W * 2 - worldScroll * 0.05) % W + W) % W;
+                            const tw = 0.5 + 0.5 * Math.sin(time * 3 + i);
+                            ctx.fillStyle = "rgba(255,255,255," + (0.3 + tw * 0.7) + ")";
+                            ctx.fillRect(x, hash(i + 50) * GROUND, 2, 2);
+                        }
+                        ctx.fillStyle = "#ff9e00"; ctx.beginPath(); ctx.arc(700, 80, 34, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = "#ffd6a5"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(700, 80, 60, 14, -0.3, 0, Math.PI * 2); ctx.stroke();
+                        repeat(260, 0.3, (x) => { ctx.fillStyle = "#3a3d42"; ctx.beginPath(); ctx.ellipse(x + 130, GROUND, 150, 40, 0, Math.PI, 0); ctx.fill(); });
+                        break;
+                    case "rainbow": {
+                        const cols = ["#ff595e", "#ff924c", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+                        repeat(700, 0.1, (x) => {
+                            ctx.lineWidth = 12;
+                            cols.forEach((c, k) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(x + 350, GROUND + 40, 230 - k * 12, Math.PI, 0); ctx.stroke(); });
+                        });
+                        repeat(240, 0.35, (x, i) => cloud(x, 50 + hash(i) * 70, 0.8, "#ffffff"));
+                        break;
+                    }
+                    case "chocolate":
+                        repeat(240, 0.25, (x, i) => {
+                            ctx.fillStyle = "#7f5539"; ctx.beginPath(); ctx.ellipse(x + 120, GROUND, 150, 70 + hash(i) * 40, 0, Math.PI, 0); ctx.fill();
+                            ctx.fillStyle = "#fff0f3";
+                            for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(x + 50 + k * 35, GROUND - 60 - hash(i) * 30 + Math.abs(k - 2) * 12, 14, 10 + (k % 2) * 8, 0, 0, Math.PI * 2); ctx.fill(); }
+                        });
+                        repeat(300, 0.5, (x, i) => {
+                            ctx.fillStyle = "#fff"; ctx.fillRect(x - 2, GROUND - 70, 4, 70);
+                            ctx.fillStyle = ["#ff4d6d", "#4cc9f0", "#ffd60a"][i % 3 < 0 ? 0 : Math.abs(i) % 3];
+                            ctx.beginPath(); ctx.arc(x, GROUND - 82, 16, 0, Math.PI * 2); ctx.fill();
+                        });
+                        break;
+                }
+            }
+
+            function drawGround() {
+                ctx.fillStyle = theme.ground;
+                ctx.fillRect(0, GROUND, W, H - GROUND);
+                const off = ((worldScroll % 40) + 40) % 40;
+                switch (theme.key) {
+                    case "rainbow": {
+                        const cols = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+                        cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(0, GROUND + k * 10, W, 10); });
+                        break;
+                    }
+                    case "chocolate":
+                        ctx.fillStyle = "#ffb3c6"; ctx.fillRect(0, GROUND, W, 6);
+                        repeat(28, 1, (x, i) => { ctx.fillStyle = ["#ff4d6d", "#4cc9f0", "#ffd60a", "#ffffff"][Math.abs(i) % 4]; ctx.fillRect(x, GROUND + 14 + hash(i) * 30, 8, 3); });
+                        break;
+                    case "hell":
+                        ctx.strokeStyle = "#ff7b00"; ctx.lineWidth = 2;
+                        repeat(90, 1, (x, i) => { ctx.beginPath(); ctx.moveTo(x, GROUND + 8); ctx.lineTo(x + 20, GROUND + 22 + hash(i) * 10); ctx.lineTo(x + 45, GROUND + 14); ctx.stroke(); });
+                        break;
+                    case "heaven":
+                        repeat(60, 1, (x) => cloud(x, GROUND + 6, 0.5, "#eef2ff"));
+                        break;
+                    case "space":
+                        repeat(110, 1, (x, i) => { ctx.fillStyle = theme.groundLine; ctx.beginPath(); ctx.ellipse(x, GROUND + 22, 16 + hash(i) * 10, 5, 0, 0, Math.PI * 2); ctx.fill(); });
+                        break;
+                    case "castle":
+                        ctx.fillStyle = theme.groundLine;
+                        for (let row = 0; row < 3; row++) for (let x = -off - (row % 2) * 20; x < W; x += 40) ctx.fillRect(x, GROUND + row * 16, 2, 16);
+                        for (let row = 1; row < 3; row++) ctx.fillRect(0, GROUND + row * 16, W, 2);
+                        break;
+                    default:
+                        ctx.fillStyle = theme.groundLine;
+                        for (let x = -off; x < W; x += 40) ctx.fillRect(x, GROUND + 14, 20, 4);
+                }
+            }
+
+            function drawBackground() {
+                const sky = ctx.createLinearGradient(0, 0, 0, GROUND);
+                sky.addColorStop(0, theme.sky[0]);
+                sky.addColorStop(1, theme.sky[1]);
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, W, H);
+                drawDecor();
+                drawGround();
+            }
+
+            // ================= Drawing: the giant monster / boss =================
+            function bodyColor(i) {
+                if (theme.monster.body === "rainbow") return "hsl(" + ((time * 90 + (i || 0) * 50) % 360) + ",85%,60%)";
+                return theme.monster.body;
+            }
+            function spikeColor(i) {
+                if (theme.monster.spikes === "rainbow") return "hsl(" + ((time * 90 + i * 60 + 180) % 360) + ",90%,55%)";
+                return theme.monster.spikes;
+            }
+            function giantPath(y) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-10, y, 60, y);
+                ctx.quadraticCurveTo(135, y, 125, 0);
+                ctx.closePath();
+            }
+
+            function drawGiant() {
+                if (boss && boss.exploded) return;
+                const s = monsterScale;
+                const bob = Math.sin(time * 8) * 6;
+                let x = BOSS_X + monsterLunge + (state === "run" ? Math.sin(time * 2) * 10 : 0);
+                if (state === "victory" || (state === "sword" && stateTime > 1.1 && stateTime < 1.8)) x += rand(-4, 4);
+                const y = -95 + bob;
+                const k = theme.key;
+
+                ctx.save();
+                ctx.translate(x, GROUND);
+                ctx.scale(s, s);
+
+                // Things behind the body
+                if (k === "heaven") {
+                    ctx.fillStyle = "rgba(255,255,255,0.9)";
+                    const flap = Math.sin(time * 6) * 0.25;
+                    ctx.beginPath(); ctx.ellipse(10, y + 40, 50, 20, -0.6 + flap, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(20, y + 25, 40, 14, -0.9 + flap, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // Body
+                ctx.fillStyle = bodyColor();
+                giantPath(y);
+                ctx.fill();
+                if (k === "desert") {     // sandworm stripes
+                    ctx.strokeStyle = "rgba(156,102,68,0.5)"; ctx.lineWidth = 5;
+                    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(62, 0, 30 + i * 18, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+                }
+                if (k === "castle") {     // stone bricks
+                    ctx.strokeStyle = "rgba(34,34,59,0.35)"; ctx.lineWidth = 2;
+                    for (let r = 1; r < 5; r++) { ctx.beginPath(); ctx.moveTo(5, y + r * 20); ctx.lineTo(120, y + r * 20); ctx.stroke(); }
+                }
+                if (k === "space") {      // stars on the body
+                    ctx.fillStyle = "#e0aaff";
+                    for (let i = 0; i < 7; i++) ctx.fillRect(15 + hash(i) * 70, y + 25 + hash(i + 4) * 60, 3, 3);
+                }
+                if (k === "chocolate") {  // icing drip and sprinkles
+                    ctx.fillStyle = "#fff0f3";
+                    ctx.beginPath(); ctx.moveTo(8, y + 22);
+                    ctx.quadraticCurveTo(2, y, 60, y); ctx.quadraticCurveTo(122, y, 118, y + 22);
+                    for (let i = 0; i < 6; i++) { const dx = 118 - i * 19; ctx.quadraticCurveTo(dx - 5, y + 40 + (i % 2) * 14, dx - 10, y + 22); }
+                    ctx.fill();
+                    const cols = ["#ff4d6d", "#4cc9f0", "#ffd60a", "#8ac926"];
+                    for (let i = 0; i < 10; i++) { ctx.fillStyle = cols[i % 4]; ctx.fillRect(20 + hash(i) * 85, y + 4 + hash(i + 3) * 16, 6, 2); }
+                }
+
+                // Spikes along the back
+                for (let i = 0; i < 4; i++) {
+                    ctx.fillStyle = spikeColor(i);
+                    const sx = 25 + i * 22;
+                    if (k === "desert") {   // little cacti instead of spikes
+                        ctx.beginPath(); ctx.roundRect(sx + 5, y - 16, 8, 22, 4); ctx.fill();
+                    } else {
+                        tri(sx + 9, y + 6, 9, 20);
+                    }
+                }
+
+                // Accessories on top
+                if (k === "forest") {
+                    ctx.strokeStyle = "#5c3d2e"; ctx.lineWidth = 4; ctx.lineCap = "round";
+                    ctx.beginPath(); ctx.moveTo(70, y + 2); ctx.lineTo(60, y - 28); ctx.moveTo(64, y - 16); ctx.lineTo(50, y - 26);
+                    ctx.moveTo(92, y + 4); ctx.lineTo(104, y - 26); ctx.moveTo(99, y - 14); ctx.lineTo(114, y - 22); ctx.stroke();
+                    ctx.fillStyle = "#95d5b2";
+                    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(30 + i * 18, y + 6, 8, 4, i, 0, Math.PI * 2); ctx.fill(); }
+                } else if (k === "castle") {
+                    ctx.fillStyle = "#ffd166";
+                    ctx.beginPath(); ctx.moveTo(40, y + 4); ctx.lineTo(44, y - 22); ctx.lineTo(56, y - 8); ctx.lineTo(64, y - 28);
+                    ctx.lineTo(72, y - 8); ctx.lineTo(84, y - 22); ctx.lineTo(88, y + 4); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = "#e63946"; ctx.beginPath(); ctx.arc(64, y - 6, 4, 0, Math.PI * 2); ctx.fill();
+                } else if (k === "hell") {
+                    ctx.fillStyle = "#370617";
+                    ctx.beginPath(); ctx.moveTo(40, y + 8); ctx.quadraticCurveTo(20, y - 20, 30, y - 40); ctx.quadraticCurveTo(38, y - 14, 56, y + 4); ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(84, y + 4); ctx.quadraticCurveTo(104, y - 20, 96, y - 40); ctx.quadraticCurveTo(90, y - 14, 72, y + 2); ctx.fill();
+                    ctx.fillStyle = "#ffba08";
+                    for (let i = 0; i < 3; i++) tri(48 + i * 14, y + 4, 6, 12 + Math.abs(Math.sin(time * 10 + i)) * 12);
+                } else if (k === "heaven") {
+                    ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 5;
+                    ctx.beginPath(); ctx.ellipse(64, y - 22, 30, 8, 0, 0, Math.PI * 2); ctx.stroke();
+                } else if (k === "space") {
+                    ctx.strokeStyle = "#c77dff"; ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.moveTo(70, y); ctx.lineTo(82, y - 36); ctx.stroke();
+                    ctx.fillStyle = "#72efdd"; ctx.beginPath(); ctx.arc(82, y - 38, 7 + Math.sin(time * 8) * 2, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(62, y + 22, 8, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(65, y + 22, 3.5, 0, Math.PI * 2); ctx.fill();
+                } else if (k === "chocolate") {
+                    ctx.strokeStyle = "#2d6a4f"; ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.moveTo(64, y - 10); ctx.quadraticCurveTo(70, y - 30, 80, y - 34); ctx.stroke();
+                    ctx.fillStyle = "#d00000"; ctx.beginPath(); ctx.arc(64, y - 6, 10, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // Eye
+                ctx.fillStyle = "#fff";
+                ctx.beginPath(); ctx.arc(85, y + 30, 14, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = k === "hell" ? "#ffba08" : "#000";
+                ctx.beginPath(); ctx.arc(state === "boss" || state === "victory" ? 92 : 90, y + 31, 6, 0, Math.PI * 2); ctx.fill();
+                if (state === "boss" || k === "hell") {   // angry brow
+                    ctx.strokeStyle = "#000"; ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.moveTo(70, y + 12); ctx.lineTo(100, y + 20); ctx.stroke();
+                }
+
+                // Mouth with teeth (glows while charging a laser)
+                const charging = hazards.some(hz => hz.type === "laser" && hz.delay <= 0);
+                const open = 14 + Math.abs(Math.sin(time * 6)) * 12 + (charging ? 10 : 0);
+                ctx.fillStyle = theme.monster.mouth;
+                ctx.beginPath(); ctx.ellipse(95, y + 62, 24, open / 2, 0, 0, Math.PI * 2); ctx.fill();
+                if (charging) {
+                    ctx.fillStyle = theme.monster.laser;
+                    ctx.globalAlpha = 0.6 + Math.random() * 0.4;
+                    ctx.beginPath(); ctx.arc(100, y + 62, 10 + Math.random() * 4, 0, Math.PI * 2); ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+                ctx.fillStyle = "#fff";
+                for (let i = 0; i < 4; i++) {
+                    const tx = 77 + i * 11;
+                    ctx.beginPath(); ctx.moveTo(tx, y + 62 - open / 2); ctx.lineTo(tx + 5, y + 62 - open / 2 + 8); ctx.lineTo(tx + 10, y + 62 - open / 2); ctx.fill();
+                }
+
+                // Flash white when hit (and during the victory cutscene)
+                const flash = (boss && boss.flash > 0) || (state === "victory" && Math.floor(stateTime * 10) % 2 === 0);
+                if (flash) {
+                    ctx.globalAlpha = 0.65;
+                    ctx.fillStyle = "#fff";
+                    giantPath(y);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+                ctx.restore();
+            }
+
+            // ================= Drawing: enemies and obstacles =================
+            function drawEnemy(t) {
+                const x = t.x, y = t.y, w = t.w, h = t.h, ph = t.phase;
+                switch (t.kind) {
+                    case "slime":
+                        ctx.fillStyle = "#70e000";
+                        ctx.beginPath(); ctx.moveTo(x, y + h); ctx.quadraticCurveTo(x - 2, y, x + 16, y); ctx.quadraticCurveTo(x + 34, y, x + w, y + h); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = "#38b000";
+                        for (let i = 0; i < 3; i++) tri(x + 10 + i * 7, y + 3, 3.5, 8);
+                        eye(x + 11, y + 12, 5);
+                        ctx.fillStyle = "#3a0000"; ctx.fillRect(x + 4, y + 21, 10, 3);
+                        break;
+                    case "scorpion":
+                        ctx.fillStyle = "#9c6644";
+                        ctx.beginPath(); ctx.ellipse(x + 20, y + 13, 16, 7, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = "#9c6644"; ctx.lineWidth = 4; ctx.lineCap = "round";
+                        ctx.beginPath(); ctx.moveTo(x + 34, y + 12); ctx.quadraticCurveTo(x + 44, y - 14, x + 30, y - 8); ctx.stroke();
+                        ctx.fillStyle = "#e63946"; tri(x + 30, y - 4, 3, 8);
+                        ctx.fillStyle = "#7f5539"; ctx.beginPath(); ctx.arc(x + 3, y + 10, 5, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = "#7f5539"; ctx.lineWidth = 2;
+                        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x + 12 + i * 8, y + 16); ctx.lineTo(x + 8 + i * 8 + Math.sin(ph + i) * 3, y + h); ctx.stroke(); }
+                        eye(x + 10, y + 9, 3);
+                        break;
+                    case "bat": {
+                        const flap = Math.sin(ph * 3) * 10;
+                        ctx.fillStyle = "#5a189a";
+                        ctx.beginPath(); ctx.moveTo(x + 15, y + 9); ctx.lineTo(x - 6, y + 2 - flap); ctx.lineTo(x + 4, y + 14); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(x + 15, y + 9); ctx.lineTo(x + 36, y + 2 - flap); ctx.lineTo(x + 26, y + 14); ctx.fill();
+                        ctx.fillStyle = "#7b2cbf"; ctx.beginPath(); ctx.ellipse(x + 15, y + 9, 9, 8, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = "#ff4d6d"; ctx.fillRect(x + 10, y + 6, 3, 3); ctx.fillRect(x + 16, y + 6, 3, 3);
+                        break;
+                    }
+                    case "imp":
+                        ctx.fillStyle = "#e85d04";
+                        ctx.beginPath(); ctx.roundRect(x + 2, y + 8, 22, 24, 8); ctx.fill();
+                        ctx.fillStyle = "#370617"; tri(x + 6, y + 10, 3, 10); tri(x + 20, y + 10, 3, 10);
+                        ctx.strokeStyle = "#e85d04"; ctx.lineWidth = 3;
+                        ctx.beginPath(); ctx.moveTo(x + 24, y + 26); ctx.quadraticCurveTo(x + 34, y + 30, x + 32, y + 18); ctx.stroke();
+                        eye(x + 9, y + 16, 3.5);
+                        ctx.fillStyle = "#370617"; ctx.fillRect(x + 6, y + 24, 8, 2);
+                        break;
+                    case "cherub":
+                        cloud(x + 2, y + 16, 0.5, "#ffffff");
+                        ctx.fillStyle = "#adb5bd"; ctx.fillRect(x + 6, y + 14, 4, 2); ctx.fillRect(x + 14, y + 14, 4, 2);
+                        eye(x + 8, y + 10, 3); eye(x + 16, y + 10, 3);
+                        break;
+                    case "ufo":
+                        ctx.fillStyle = "rgba(114,239,221,0.7)"; ctx.beginPath(); ctx.arc(x + 20, y + 8, 10, Math.PI, 0); ctx.fill();
+                        ctx.fillStyle = "#70e000"; ctx.beginPath(); ctx.arc(x + 20, y + 6, 4, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = "#adb5bd"; ctx.beginPath(); ctx.ellipse(x + 20, y + 11, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = Math.floor(time * 8) % 2 ? "#ffd166" : "#ff4d6d";
+                        for (let i = 0; i < 3; i++) ctx.fillRect(x + 8 + i * 10, y + 10, 4, 3);
+                        break;
+                    case "unicorn": {
+                        const leg = Math.sin(ph * 2) * 5;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(x + 6, y + 26, 5, 12 + leg); ctx.fillRect(x + 32, y + 26, 5, 12 - leg);
+                        ctx.beginPath(); ctx.roundRect(x + 4, y + 12, 38, 18, 8); ctx.fill();
+                        ctx.beginPath(); ctx.roundRect(x - 6, y + 2, 16, 14, 5); ctx.fill();
+                        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.moveTo(x - 2, y + 4); ctx.lineTo(x - 10, y - 10); ctx.lineTo(x + 3, y + 2); ctx.fill();
+                        ["#ff595e", "#ffca3a", "#1982c4"].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x + 8 + i * 4, y + 4 + i * 2, 4, 12); });
+                        eye(x - 1, y + 7, 2.5);
+                        break;
+                    }
+                    case "gumdrop": {
+                        const c = ["#ff4d6d", "#4cc9f0", "#ffd60a", "#8ac926"][Math.floor(t.walk) % 4];
+                        ctx.fillStyle = c;
+                        ctx.beginPath(); ctx.moveTo(x, y + h); ctx.quadraticCurveTo(x, y - 4, x + w / 2, y); ctx.quadraticCurveTo(x + w, y - 4, x + w, y + h); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = "rgba(255,255,255,0.7)";
+                        for (let i = 0; i < 5; i++) ctx.fillRect(x + 4 + hash(i) * 22, y + 6 + hash(i + 2) * 18, 2, 2);
+                        eye(x + 10, y + 14, 3.5);
+                        break;
+                    }
+                }
+            }
+            function eye(x, y, r) {
+                ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(x - r * 0.4, y, r * 0.5, 0, Math.PI * 2); ctx.fill();
+            }
+
+            function drawThings() {
+                for (const o of things) {
+                    if (o.enemy) { drawEnemy(o); continue; }
+                    if (o.kind === "crate") {
+                        ctx.fillStyle = theme.crate[0];
+                        ctx.fillRect(o.x, o.y, o.w, o.h);
+                        ctx.strokeStyle = theme.crate[1];
+                        ctx.lineWidth = 3;
+                        ctx.strokeRect(o.x + 1.5, o.y + 1.5, o.w - 3, o.h - 3);
+                        ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + o.w, o.y + o.h); ctx.stroke();
+                    } else if (o.kind === "rock") {
+                        ctx.fillStyle = theme.rock;
+                        ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, o.y + o.h, o.w / 2, o.h, 0, Math.PI, 0); ctx.fill();
+                    } else {
+                        ctx.fillStyle = theme.spike;
+                        tri(o.x + o.w / 2, o.y + o.h, o.w / 2, o.h);
+                        tri(o.x + 2, o.y + o.h, 6, o.h * 0.5);
+                        tri(o.x + o.w - 2, o.y + o.h, 6, o.h * 0.6);
+                    }
+                }
+            }
+
+            function drawItems() {
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.font = "20px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+                for (const it of items) {
+                    const y = itemY(it), d = ITEMS[it.kind];
+                    ctx.fillStyle = d.color;
+                    ctx.globalAlpha = 0.35 + 0.15 * Math.sin(time * 6);
+                    ctx.beginPath(); ctx.arc(it.x, y, it.r + 6, 0, Math.PI * 2); ctx.fill();
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = "#fff";
+                    ctx.beginPath(); ctx.arc(it.x, y, it.r, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillText(d.icon, it.x, y + 1);
+                }
+                ctx.textBaseline = "alphabetic";
+            }
+
+            function drawSwordStone(x) {
+                ctx.fillStyle = "#6c757d";
+                ctx.beginPath(); ctx.ellipse(x + 20, GROUND, 30, 22, 0, Math.PI, 0); ctx.fill();
+                // Sparkle rays
+                ctx.save();
+                ctx.translate(x + 20, GROUND - 60);
+                ctx.rotate(time);
+                ctx.fillStyle = "rgba(255,209,102,0.35)";
+                for (let i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.fillRect(0, -2, 46, 4); }
+                ctx.restore();
+                // Golden sword stuck in the stone
+                ctx.fillStyle = "#ffd166";
+                ctx.fillRect(x + 17, GROUND - 70, 6, 52);
+                ctx.fillStyle = "#e09f3e";
+                ctx.fillRect(x + 8, GROUND - 74, 24, 6);
+                ctx.fillStyle = "#6b4226";
+                ctx.fillRect(x + 17, GROUND - 92, 6, 18);
+            }
+
+            // ================= Drawing: player =================
+            function drawSword(handX, handY) {
+                const golden = player.golden, long = power.long > 0;
+                let angle;
+                if (player.swing > 0) angle = (-100 + (1 - player.swing / SWING_TIME) * 140) * Math.PI / 180;
+                else if (state === "victory" && stateTime > 1.4) angle = -110 * Math.PI / 180;   // victory pose
+                else angle = -60 * Math.PI / 180;
+                const len = long ? 70 : 44;
+                ctx.save();
+                ctx.translate(handX, handY);
+                ctx.rotate(angle);
+                if (player.swing > 0) {
+                    ctx.strokeStyle = golden ? "rgba(255,209,102,0.5)" : "rgba(255,255,255,0.35)";
+                    ctx.lineWidth = 14;
+                    ctx.beginPath(); ctx.arc(0, 0, len * 0.8, -1.2, 0); ctx.stroke();
+                }
+                if (golden) { ctx.shadowColor = "#ffd166"; ctx.shadowBlur = 12; }
+                ctx.fillStyle = "#6b4226"; ctx.fillRect(-2, -3, 10, 6);
+                ctx.fillStyle = "#ffd166"; ctx.fillRect(8, -7, 4, 14);
+                ctx.fillStyle = golden ? "#ffd166" : "#e9ecef";
+                ctx.beginPath();
+                ctx.moveTo(12, -3); ctx.lineTo(12 + len - 8, -3); ctx.lineTo(12 + len, 0); ctx.lineTo(12 + len - 8, 3); ctx.lineTo(12, 3);
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+
+            function drawPlayer() {
+                const p = player;
+                if ((state === "run" || state === "boss") && p.invincible > 0 && Math.floor(p.invincible * 12) % 2 === 0) return;
+                const top = p.y - p.h;
+                const moving = state === "run" || (state === "boss" && (keys.left || keys.right));
+                const run = moving && p.onGround ? Math.sin(time * 22) : 0;
+                const cx = p.x + p.w / 2;
+
+                ctx.save();
+                if (p.facing === -1) { ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0); }
+
+                if (shield) {
+                    ctx.fillStyle = "rgba(77,171,247,0.25)";
+                    ctx.strokeStyle = "rgba(77,171,247,0.8)";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.ellipse(cx, top + p.h / 2, 30, 38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                }
+
+                ctx.strokeStyle = power.boots > 0 ? "#b197fc" : "#f1faee";
+                ctx.lineWidth = 6;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(p.x + 17, top + 38); ctx.lineTo(p.x + 17 + run * 10, p.y);
+                ctx.moveTo(p.x + 17, top + 38); ctx.lineTo(p.x + 17 - run * 10, p.y);
+                ctx.stroke();
+
+                ctx.fillStyle = power.star > 0 ? "hsl(" + (time * 720 % 360) + ",90%,60%)" : "#e63946";
+                ctx.beginPath(); ctx.roundRect(p.x + 6, top + 16, 22, 26, 6); ctx.fill();
+
+                ctx.strokeStyle = "#f1faee";
+                ctx.beginPath(); ctx.moveTo(p.x + 17, top + 24); ctx.lineTo(p.x + 17 - run * 12, top + 36); ctx.stroke();
+                const handX = p.x + 30, handY = top + 28;
+                ctx.beginPath(); ctx.moveTo(p.x + 17, top + 24); ctx.lineTo(handX, handY); ctx.stroke();
+                drawSword(handX, handY);
+
+                ctx.fillStyle = "#f4d6b0";
+                ctx.beginPath(); ctx.arc(p.x + 18, top + 8, 10, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#1d3557";
+                ctx.beginPath(); ctx.arc(p.x + (state === "over" && p.facing === 1 ? 13 : 22), top + 6, 2, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+
+            // ================= Drawing: boss attacks =================
+            function drawHazards() {
+                for (const hz of hazards) {
+                    if (hz.delay > 0) continue;
+                    switch (hz.type) {
+                        case "booger":
+                            ctx.fillStyle = hz.reflected ? "#ffd166" : "#70e000";
+                            ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r + 3, hz.r, 0, 0, Math.PI * 2); ctx.fill();
+                            ctx.fillStyle = "rgba(255,255,255,0.6)";
+                            ctx.beginPath(); ctx.arc(hz.x - 3, hz.y - 3, 3, 0, Math.PI * 2); ctx.fill();
+                            break;
+                        case "rock":
+                        case "drop": {
+                            if (hz.warn > 0) {   // shadow/warning on the ground
+                                ctx.fillStyle = "rgba(0,0,0," + (0.25 + 0.25 * Math.sin(time * 20)) + ")";
+                                ctx.beginPath(); ctx.ellipse(hz.x, GROUND + 2, hz.r * 1.3, 5, 0, 0, Math.PI * 2); ctx.fill();
+                                if (hz.type === "rock") { ctx.fillStyle = "#ff6b6b"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("!", hz.x, GROUND - 8); }
+                                break;
+                            }
+                            if (hz.type === "rock") {
+                                ctx.fillStyle = "rgba(255,123,0,0.6)";
+                                ctx.beginPath(); ctx.moveTo(hz.x - hz.r, hz.y); ctx.lineTo(hz.x, hz.y - 50); ctx.lineTo(hz.x + hz.r, hz.y); ctx.fill();
+                                ctx.fillStyle = theme.rock;
+                            } else {
+                                ctx.fillStyle = "#4a2511";
+                            }
+                            ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.fill();
+                            break;
+                        }
+                        case "laser": {
+                            const m = bossMouth(), x0 = bossFront() - 10;
+                            if (hz.charge > 0) {
+                                ctx.strokeStyle = "rgba(255,80,80," + (0.4 + 0.4 * Math.sin(time * 30)) + ")";
+                                ctx.lineWidth = 2;
+                                ctx.setLineDash([10, 8]);
+                                ctx.beginPath(); ctx.moveTo(x0, hz.y); ctx.lineTo(W, hz.y); ctx.stroke();
+                                ctx.setLineDash([]);
+                            } else {
+                                ctx.fillStyle = theme.monster.laser;
+                                ctx.globalAlpha = 0.85;
+                                ctx.fillRect(x0, hz.y - hz.thick / 2 - rand(0, 3), W - x0, hz.thick + rand(0, 6));
+                                ctx.globalAlpha = 1;
+                                ctx.fillStyle = "#fff";
+                                ctx.fillRect(x0, hz.y - 4, W - x0, 8);
+                                ctx.strokeStyle = theme.monster.laser; ctx.lineWidth = 10;
+                                ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(x0, hz.y); ctx.stroke();
+                            }
+                            break;
+                        }
+                        case "tentacle": {
+                            if (hz.warn > 0) {
+                                ctx.fillStyle = "rgba(255,80,80," + (0.4 + 0.4 * Math.sin(time * 25)) + ")";
+                                ctx.fillRect(W - 14, GROUND - 40, 14, 40);
+                                ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("!", W - 30, GROUND - 14);
+                                break;
+                            }
+                            const len = tentacleLength(hz);
+                            if (len <= 0) break;
+                            const tipX = W - len;
+                            ctx.fillStyle = bodyColor(2);
+                            ctx.beginPath();
+                            ctx.moveTo(W + 10, GROUND);
+                            ctx.lineTo(W + 10, GROUND - hz.h - 4);
+                            for (let x = W; x > tipX + 20; x -= 20) ctx.lineTo(x, GROUND - hz.h + Math.sin(x * 0.05 + time * 12) * 4);
+                            ctx.quadraticCurveTo(tipX - 10, GROUND - hz.h / 2, tipX + 10, GROUND);
+                            ctx.closePath(); ctx.fill();
+                            ctx.fillStyle = "rgba(255,255,255,0.55)";
+                            for (let x = W - 20; x > tipX + 20; x -= 28) { ctx.beginPath(); ctx.arc(x, GROUND - 6, 4, 0, Math.PI * 2); ctx.fill(); }
+                            break;
+                        }
+                        case "bolt":
+                            if (hz.warn > 0) {
+                                ctx.strokeStyle = "rgba(255,230,100," + (0.4 + 0.4 * Math.sin(time * 25)) + ")";
+                                ctx.lineWidth = 2;
+                                ctx.setLineDash([6, 6]);
+                                ctx.strokeRect(hz.x - hz.w / 2, 0, hz.w, GROUND);
+                                ctx.setLineDash([]);
+                            } else {
+                                ctx.fillStyle = "rgba(255,243,176,0.5)";
+                                ctx.fillRect(hz.x - hz.w / 2, 0, hz.w, GROUND);
+                                ctx.strokeStyle = "#fff"; ctx.lineWidth = 5;
+                                ctx.beginPath(); ctx.moveTo(hz.x, 0);
+                                for (let y = 30; y <= GROUND; y += 30) ctx.lineTo(hz.x + rand(-12, 12), y);
+                                ctx.stroke();
+                            }
+                            break;
+                        case "comet":
+                            ctx.fillStyle = "rgba(114,239,221,0.4)";
+                            ctx.beginPath(); ctx.moveTo(hz.x, hz.y - hz.r); ctx.lineTo(hz.x - 40, hz.y); ctx.lineTo(hz.x, hz.y + hz.r); ctx.fill();
+                            ctx.fillStyle = "#72efdd";
+                            ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.fill();
+                            break;
+                        case "wave": {
+                            const cols = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+                            cols.forEach((c, k) => {
+                                ctx.fillStyle = c;
+                                const hh = hz.h - k * 6;
+                                ctx.beginPath(); ctx.moveTo(hz.x, GROUND); ctx.quadraticCurveTo(hz.x + hz.w / 2, GROUND - hh * 2, hz.x + hz.w, GROUND); ctx.fill();
+                            });
+                            break;
+                        }
+                    }
+                }
+            }
+
+            function drawSlashes() {
+                for (const s of slashes) {
+                    ctx.strokeStyle = "#ffd166";
+                    ctx.shadowColor = "#ffd166";
+                    ctx.shadowBlur = 10;
+                    ctx.lineWidth = s.big ? 7 : 5;
+                    ctx.beginPath(); ctx.arc(s.x + 20, s.y, s.big ? 30 : 20, Math.PI * 0.6, Math.PI * 1.4); ctx.stroke();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function drawCoins() {
+                for (const c of coins) {
+                    const squash = Math.abs(Math.cos(c.spin));
+                    ctx.fillStyle = "#ffd166";
+                    ctx.beginPath(); ctx.ellipse(c.x, c.y, c.r * (0.3 + 0.7 * squash), c.r, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = "#e09f3e"; ctx.lineWidth = 2; ctx.stroke();
+                }
+            }
+
+            function drawEffects() {
+                for (const s of sparks) {
+                    ctx.globalAlpha = Math.max(0, s.life / 0.45);
+                    ctx.fillStyle = s.color;
+                    ctx.fillRect(s.x - 2, s.y - 2, 4, 4);
+                }
+                ctx.globalAlpha = 1;
+                ctx.textAlign = "center";
+                ctx.font = "bold 18px 'Open Sans', sans-serif";
+                for (const p of popups) {
+                    ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5));
+                    outlinedText(p.text, p.x, p.y, p.color);
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // ================= Drawing: HUD and overlays =================
+            function outlinedText(text, x, y, color) {
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "rgba(0,0,0,0.55)";
+                ctx.strokeText(text, x, y);
+                ctx.fillStyle = color;
+                ctx.fillText(text, x, y);
+            }
+
+            function drawHud() {
+                if (state === "ready") return;
+                // Gold (top right)
+                ctx.fillStyle = "rgba(0,0,0,0.35)";
+                ctx.beginPath(); ctx.roundRect(W - 128, 12, 116, 32, 16); ctx.fill();
+                ctx.fillStyle = "#ffd166";
+                ctx.beginPath(); ctx.arc(W - 110, 28, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = "bold 16px 'Open Sans', sans-serif";
+                ctx.fillText(gold + " / " + GOLD_FOR_BONUS, W - 94, 34);
+
+                // Active power-ups (top left)
+                const active = [];
+                if (shield) active.push([ITEMS.armor.icon, ""]);
+                const map = { long: "longsword", boots: "boots", magnet: "magnet", slow: "slow", star: "star" };
+                for (const k in map) if (power[k] > 0) active.push([ITEMS[map[k]].icon, Math.ceil(power[k]) + "s"]);
+                active.forEach((a, i) => {
+                    const x = 12 + i * 62;
+                    ctx.fillStyle = "rgba(0,0,0,0.35)";
+                    ctx.beginPath(); ctx.roundRect(x, 12, 56, 32, 16); ctx.fill();
+                    ctx.textAlign = "left";
+                    ctx.font = "16px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+                    ctx.fillText(a[0], x + 8, 34);
+                    ctx.fillStyle = "#fff"; ctx.font = "bold 13px 'Open Sans', sans-serif";
+                    ctx.fillText(a[1], x + 30, 33);
+                });
+
+                // Lives (and hearts in boss fights), second row on the left
+                ctx.fillStyle = "rgba(0,0,0,0.35)";
+                const rowW = inBossFight() ? 230 : 120;
+                ctx.beginPath(); ctx.roundRect(12, 52, rowW, 28, 14); ctx.fill();
+                ctx.textAlign = "left"; ctx.font = "bold 12px 'Open Sans', sans-serif"; ctx.fillStyle = "#fff";
+                ctx.fillText("LIVES", 22, 71);
+                for (let i = 0; i < LIVES_PER_STAGE; i++) drawLifeIcon(70 + i * 18, 66, i < lives);
+                if (inBossFight()) {
+                    ctx.fillStyle = "#fff"; ctx.fillText("HEARTS", 130, 71);
+                    for (let i = 0; i < BOSS_HEARTS; i++) drawHeart(190 + i * 18, 66, i < hearts);
+                }
+
+                // Stage progress (running) or boss health (boss fight)
+                const bx = W / 2 - 140, by = 18, bw = 280;
+                if (state === "run" || state === "sword") {
+                    const goal = stageMeters();
+                    const m = Math.floor(stageProgress / PX_PER_METER);
+                    ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.roundRect(bx, by, bw, 12, 6); ctx.fill();
+                    ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.roundRect(bx, by, Math.max(12, bw * m / goal), 12, 6); ctx.fill();
+                    ctx.textAlign = "center"; ctx.font = "bold 13px 'Open Sans', sans-serif";
+                    outlinedText(stageLabel().toUpperCase() + "  •  " + m + " / " + goal + " m", W / 2, by + 30, "#fff");
+                } else if ((state === "boss" || state === "victory") && boss) {
+                    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.roundRect(bx, by, bw, 14, 7); ctx.fill();
+                    ctx.fillStyle = "#e63946"; ctx.beginPath(); ctx.roundRect(bx, by, Math.max(0, bw * boss.hp / boss.maxHp), 14, 7); ctx.fill();
+                    ctx.textAlign = "center"; ctx.font = "bold 13px 'Open Sans', sans-serif";
+                    outlinedText(theme.boss.toUpperCase(), W / 2, by + 32, "#fff");
+                }
+
+                // Banner text
+                if (banner) {
+                    ctx.globalAlpha = Math.min(1, banner.life * 2);
+                    ctx.textAlign = "center";
+                    ctx.font = "bold 28px 'Open Sans', sans-serif";
+                    outlinedText(banner.text, W / 2 + 40, 100, banner.color);
+                    if (banner.sub) { ctx.font = "bold 16px 'Open Sans', sans-serif"; outlinedText(banner.sub, W / 2 + 40, 126, "#fff"); }
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            function drawHeart(x, y, full) {
+                ctx.fillStyle = full ? "#ff4d6d" : "rgba(255,255,255,0.25)";
+                ctx.beginPath();
+                ctx.moveTo(x, y + 6);
+                ctx.bezierCurveTo(x - 10, y - 1, x - 6, y - 9, x, y - 4);
+                ctx.bezierCurveTo(x + 6, y - 9, x + 10, y - 1, x, y + 6);
+                ctx.fill();
+            }
+            function drawLifeIcon(x, y, full) {
+                // A tiny runner: head and body
+                ctx.fillStyle = full ? "#f4d6b0" : "rgba(255,255,255,0.25)";
+                ctx.beginPath(); ctx.arc(x, y - 4, 4, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = full ? "#e63946" : "rgba(255,255,255,0.25)";
+                ctx.fillRect(x - 4, y + 1, 8, 7);
+            }
+
+            function drawOverlay(big, small) {
+                ctx.fillStyle = "rgba(0,0,0,0.4)";
+                ctx.fillRect(0, 0, W, H);
+                ctx.textAlign = "center";
+                ctx.font = "bold 40px 'Open Sans', sans-serif";
+                outlinedText(big, W / 2 + 60, H / 2 - 10, "#fff");
+                ctx.font = "18px 'Open Sans', sans-serif";
+                outlinedText(small, W / 2 + 60, H / 2 + 26, "#fff");
+            }
+
+            function draw() {
+                ctx.save();
+                if (shake > 0) ctx.translate(rand(-5, 5), rand(-4, 4));
+                drawBackground();
+                if (swordStone) drawSwordStone(swordStone.x);
+                drawThings();
+                drawItems();
+                drawCoins();
+                drawPlayer();
+                drawGiant();
+                drawHazards();
+                drawSlashes();
+                drawEffects();
+                ctx.restore();
+                drawHud();
+
+                // White fade between stages
+                let fade = 0;
+                if (state === "victory" && stateTime > 3.2) fade = Math.min(1, (stateTime - 3.2) / 1.0);
+                if (fadeIn > 0) fade = Math.max(fade, fadeIn / 0.9);
+                if (fade > 0) { ctx.fillStyle = "rgba(255,255,255," + fade + ")"; ctx.fillRect(0, 0, W, H); }
+
+                if (state === "ready") drawOverlay("Monster Dash", "Space = jump  •  X = swing  •  ← → = move in boss fights  •  Press Space to start");
+                if (state === "over") drawOverlay("Out of lives!", "Stage " + stage + "  •  Score " + Math.floor(score) + "  •  Press Space to try again");
+            }
+
+            // ================= Main loop =================
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                const cssWidth = canvas.clientWidth;
+                canvas.width = Math.round(cssWidth * dpr);
+                canvas.height = Math.round(cssWidth / 3 * dpr);
+                ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+                draw();
+            }
+
+            let last = performance.now();
+            function loop(now) {
+                const dt = Math.min((now - last) / 1000, 0.05);   // cap so a slow frame can't teleport things
+                last = now;
+                update(dt);
+                draw();
+                requestAnimationFrame(loop);
+            }
+
+            reset();
+            window.addEventListener("resize", resize);
+            resize();
+            requestAnimationFrame(loop);
+        })();
+        </script>
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container-fluid px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <a href="https://www.facebook.com/boden.hardinger/" target="_blank" rel="noopener noreferrer">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://github.com/devBoden" target="_blank" rel="noopener noreferrer">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://www.linkedin.com/in/boden-hardinger-a9452a294/" target="_blank" rel="noopener noreferrer">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="small text-center text-muted fst-italic">Copyright &copy; Boden Hardinger 2026 </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>

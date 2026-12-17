@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Musical Catalogue</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+    <nav class="top-nav" id="top">
+        <a class="btn" href="index.html">&larr; Back to Home Page</a>
+        <a class="btn" href="webapp.html">My Web App &rarr;</a>
+        <a class="jump-link" href="#music">My Music</a>
+        <a class="jump-link" href="#spotify">Spotify Chart</a>
+    </nav>
+
+    <header class="topheader">
+        <h1>My Musical Catalogue</h1>
+    </header>
+
+    <main class="page">
+        <!-- Intro -->
+        <section class="intro">
+            <p>One of my greatest passions is producing and performing music. I've honed my skills playing the guitar and the drums. I've made it a lifelong goal to get good enough to play in a band and tour.</p>
+            <img class="photo" src="assets/img/dfuns%202023-07-12%20180259.491.jpg" alt="Me playing music">
+        </section>
+
+        <h2 class="section-title" id="music">The Music I've Produced</h2>
+            <p class="subtext">To show you my music skills, I've linked all the music I've performed and produced.</p>
+
+        <ol >
+            <!-- Artist: Boden Hardinger -->
+            <li class="artist">
+                <h3>Boden Hardinger</h3>
+                <p class="subtext">This is my solo music.  Mainly categorized by acoustic guitar music, or my attempt to make rock music by myself.</p>
+                <ul class="song-list">
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Weuskmass</span>
+                            <iframe src="https://www.youtube.com/embed/7k9D7gQv88U" title="Weuskmass" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Hallmark</span>
+                            <iframe src="https://www.youtube.com/embed/X6k5KVnbjGU" title="Hallmark" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Untitled</span>
+                            <img class="song-image" src="assets/img/untitled.jpg" alt="Untitled cover art">
+                        </div>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Artist: Florida Death Index -->
+            <li class="artist">
+                <h3>Florida Death Index</h3>
+                <p class="subtext">This is my band I made with my brothers.  It's called Florida Death Index.  We only have one demo out right now, but there's more to come later.</p>
+                <ul class="song-list">
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Demo</span>
+                            <iframe src="https://www.youtube.com/embed/JoadMAC4oV0" title="Florida Death Index demo" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Artist: Obamanator -->
+            <li class="artist">
+                <h3>Obamanator</h3>
+                <p class="subtext">Here's my Rap music.  I'm not the most proud of it.  It can definitely improve.</p>
+                <ul class="song-list">
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Alfred's Gone</span>
+                            <iframe src="https://www.youtube.com/embed/-2BxmPYqf80" title="Alfred's Gone" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Colby's Gone</span>
+                            <iframe src="https://www.youtube.com/embed/qv9y9psiuZo" title="Colby's Gone" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="song">
+                            <span class="song-title">Cryogenesis</span>
+                            <iframe src="https://www.youtube.com/embed/KQ-3C33ezQM" title="Cryogenesis" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- Tableau chart -->
+        <h2 class="section-title" id="spotify">Top Spotify Artists and Songs</h2>
+            <p class="subtext">My goal is to become one of the top artists here in this Tableau chart.</p>
+        <div class="viz-wrapper">
+            <tableau-viz
+              id="tableauViz"
+              src="https://public.tableau.com/views/TopSpotifyArtistsandSongs0310/Main"
+              width="1200"
+              height="830"
+              toolbar="bottom"
+              hide-tabs>
+            </tableau-viz>
+        </div>
+
+        <p class="back-to-top"><a href="#top">&uarr; Back to top</a></p>
+    </main>
+</body>
+</html>

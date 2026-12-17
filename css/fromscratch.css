@@ -1,0 +1,164 @@
+/* Whole page */
+body {
+    margin: 0;
+    background-color: floralwhite;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Back-to-home bar */
+.top-nav {
+    padding: 16px 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #343a40;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* Space between buttons that sit side by side */
+.btn + .btn {
+    margin-left: 10px;
+}
+
+.btn:hover {
+    background-color: #0085a1;
+}
+
+/* On-page jump links next to the home button */
+.jump-link {
+    margin-left: 16px;
+    color: #0085a1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.jump-link:hover {
+    text-decoration: underline;
+}
+
+/* Smooth scrolling when an on-page link is clicked */
+html {
+    scroll-behavior: smooth;
+}
+
+.back-to-top {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.back-to-top a {
+    color: #0085a1;
+    font-weight: 600;
+}
+
+/* Page title */
+.topheader {
+    padding: 20px 40px 40px;
+    text-align: center;
+}
+
+.topheader h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+/* Main column, centered with a max width */
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* Intro paragraph and photo */
+.intro p {
+    font-size: 1.1rem;
+}
+
+.photo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.section-title {
+    margin-top: 50px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #343a40;
+}
+
+/* Short description under a heading: smaller and lighter gray */
+.subtext {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+/* Ordered list of artists, each with an unordered list of songs.
+   Numbers/bullets are hidden so the cards look clean. */
+.artist-list,
+.song-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* One card per artist */
+.artist {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.artist h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* One row per song: title on the left, video on the right */
+.song {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+}
+
+.song-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.song iframe,
+.song-image {
+    width: 420px;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.song iframe {
+    height: 236px; /* 16:9 for a 420px-wide video */
+    border: none;
+}
+
+/* Tableau chart scrolls sideways if the screen is narrow */
+.viz-wrapper {
+    overflow-x: auto;
+}
+
+/* On phones, stack the song title above its video */
+@media (max-width: 700px) {
+    .song {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
